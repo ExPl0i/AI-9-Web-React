@@ -1,0 +1,423 @@
+/* Стили страницы прогноза «Покрытие» из занятия Т4.Б2.1, дополнения Т4.Б2.2 и Т4.Б2.3 в конце файла. Менять не нужно.
+   Порядок файла: переменные, общие правила, части страницы, затем медиазапросы.
+   Сначала мобильная версия: правила вне медиазапросов рассчитаны на узкий экран,
+   а широкий экран получает дополнения в @media (min-width: ...). */
+
+/* ---------------------------------------------------------------- З4. Переменные */
+
+:root {
+  /* Палитра курса */
+  --navy: #0F1B2D;
+  --blue: #1F63C9;
+  --light-blue: #4C9BFF;
+  --pale: #EAF2FF;
+  --grey: #686F7B;
+  --border: #D5D9DE;
+  --error: #B3261E;
+
+  /* Роли цветов: правила ниже берут цвет по роли, а не по названию.
+     Темной теме достаточно переопределить роли (задание повышенной сложности). */
+  --text: var(--navy);
+  --muted: var(--grey);
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --accent: var(--blue);
+  --field-border: #7A818B;  /* граница поля: контраст с фоном не ниже 3:1 */
+}
+
+/* ---------------------------------------------------------------- Общие правила */
+
+/* Ширина и высота элемента включают внутренние отступы и рамку. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Calibri, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.4;
+}
+
+h1,
+h2 {
+  font-family: Cambria, Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; margin-top: 0; }
+
+/* З6. Видимый фокус: человек с клавиатурой всегда видит, где он находится. */
+:focus-visible {
+  outline: 3px solid var(--light-blue);
+  outline-offset: 2px;
+}
+
+/* З6. Ссылка «Перейти к содержимому» спрятана за верхним краем и выезжает при фокусе. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- З4. Шапка на Flexbox */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;               /* на узком экране меню переносится под название */
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: Cambria, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header nav a {
+  color: var(--light-blue);
+}
+
+/* ---------------------------------------------------------------- Основная часть */
+
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+/* З4. Панель диспетчера на Grid. На узком экране одна колонка: форма, результат, история. */
+.layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Элемент сетки по умолчанию не уже своего содержимого. Без этого правила широкая таблица
+   растянула бы колонку, и на телефоне вся страница уехала бы вбок. */
+.layout > * {
+  min-width: 0;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+}
+
+/* ---------------------------------------------------------------- Форма */
+
+/* Поля внутри группы раскладываются сеткой: столько колонок шириной от 13,75rem, сколько поместится. */
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.75rem, 1fr));
+  gap: 0.25rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+}
+
+legend {
+  padding: 0 0.25rem;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--field-border);
+}
+
+/* Место для сообщения об ошибке: высота задана заранее, чтобы форма не прыгала, когда текст появится. */
+.field-error {
+  min-height: 1.2em;
+  margin: 0.15rem 0 0.4rem;
+  font-size: 0.85rem;
+  color: var(--error);
+}
+
+button.primary {
+  padding: 0.6rem 1.2rem;
+  font: inherit;
+  font-weight: bold;
+  color: #FFFFFF;
+  background: var(--blue);
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- Результат */
+
+#summary {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.bars {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+}
+
+/* Столбик: подпись, полоса и проценты в три колонки. */
+.bar {
+  display: grid;
+  grid-template-columns: 9rem 1fr 3.5rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.bar-track {
+  display: block;
+  height: 1.1rem;
+  background: var(--pale);
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--light-blue);
+  transition: width 0.3s;
+}
+
+.bar-fill.bar-top {
+  background: var(--blue);
+}
+
+.bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.details {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- История */
+
+/* Узкая таблица прокручивается внутри обертки, а страница целиком не уезжает вбок. */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  color: var(--text);
+  background: var(--pale);
+}
+
+tbody th {
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+/* Числа выравниваем вправо, а цифры делаем одной ширины: так их легко сравнивать по столбцу. */
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- Подвал */
+
+.site-footer {
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------- З5. Широкий экран */
+
+/* 56.25rem = 900 пикселей при обычном размере шрифта.
+   Форма слева во всю высоту, справа результат и история. */
+@media (min-width: 56.25rem) {
+  .layout {
+    grid-template-columns: 3fr 2fr;
+    grid-template-areas:
+      "form result"
+      "form history";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  #predict-form { grid-area: form; }
+  #result { grid-area: result; }
+  #history { grid-area: history; }
+
+  .site-header { padding: 0.75rem 1.5rem; }
+  main { padding: 1.5rem 1.5rem 2rem; }
+  h1 { font-size: 2rem; }
+}
+
+/* ---------------------------------------------------------------- Добавлено в Т4.Б2.2 */
+
+/* Кнопки «Заполнить примером» в строку. */
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.examples button {
+  padding: 0.3rem 0.6rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--pale);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--muted);
+}
+
+.form-error {
+  min-height: 1.2em;
+  color: var(--error);
+  font-weight: bold;
+}
+
+/* Поле, которое сервер отклонил ответом 422: толстая рамка дублирует текст ошибки. */
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+/* Кнопка недоступна, пока ждем ответ сервера. */
+button.primary:disabled {
+  background: #7A818B;
+  cursor: wait;
+}
+
+#stats {
+  margin-top: 1.5rem;
+}
+
+#chart {
+  max-width: 100%;
+  height: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------- Добавлено в Т4.Б2.3 */
+
+/* Заглушка невыполненного задания: видна на странице, пока компонент не написан. */
+.todo {
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+  background: var(--pale);
+  border-left: 4px solid var(--blue);
+  font-size: 0.9rem;
+}
+
+/* Переключатель темной темы в шапке (повышенная сложность). */
+.theme-toggle {
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  color: #FFFFFF;
+  background: transparent;
+  border: 1px solid var(--light-blue);
+  cursor: pointer;
+}
+
+.theme-toggle[aria-pressed="true"] {
+  color: var(--navy);
+  background: var(--light-blue);
+}
+
+/* Темная тема: по кнопке (атрибут data-theme) или по системной настройке, если кнопку не нажимали. */
+:root[data-theme="dark"] {
+  --text: #E6EDF7;
+  --muted: #A9B4C2;
+  --bg: #0B1422;
+  --surface: #13233A;
+  --pale: #1C3150;
+  --border: #2A3A52;
+  --accent: #7DB5FF;
+  --field-border: #6F7C8E;
+  --error: #FF8A80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text: #E6EDF7;
+    --muted: #A9B4C2;
+    --bg: #0B1422;
+    --surface: #13233A;
+    --pale: #1C3150;
+    --border: #2A3A52;
+    --accent: #7DB5FF;
+    --field-border: #6F7C8E;
+    --error: #FF8A80;
+  }
+}

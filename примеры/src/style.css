@@ -1,0 +1,23 @@
+:root { --navy: #0F1B2D; --blue: #1F63C9; --light-blue: #4C9BFF; --pale: #EAF2FF; --grey: #686F7B; --border: #D5D9DE; --error: #B3261E; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, Arial, sans-serif; color: var(--navy); line-height: 1.4; }
+h1, h2, h3 { font-family: Cambria, Georgia, serif; }
+.top { background: var(--navy); color: #FFFFFF; padding: 0.75rem 1rem; font-weight: bold; }
+.top p { margin: 0; }
+.frame { display: grid; gap: 1rem; padding: 1rem; max-width: 70rem; margin: 0 auto; }
+@media (min-width: 56.25rem) { .frame { grid-template-columns: 16rem 1fr; } }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+nav button { width: 100%; text-align: left; padding: 0.5rem 0.75rem; font: inherit; background: var(--pale); color: var(--navy); border: 1px solid var(--border); cursor: pointer; }
+nav button[aria-pressed="true"] { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+:focus-visible { outline: 3px solid var(--light-blue); outline-offset: 2px; }
+.about { color: var(--grey); }
+.stage { border: 1px solid var(--border); padding: 1rem 1.25rem; }
+.stage button { font: inherit; padding: 0.35rem 0.8rem; margin: 0 0.4rem 0.4rem 0; cursor: pointer; }
+.stage input, .stage select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid #7A818B; }
+.cols { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .cols { grid-template-columns: 1fr 1fr; } }
+.box { border: 1px solid var(--border); padding: 0.75rem 1rem; }
+.error { color: var(--error); }
+.muted { color: var(--grey); }
+.badge { display: inline-block; padding: 0.2rem 0.6rem; margin: 0 0.4rem 0.4rem 0; background: var(--pale); border-left: 4px solid var(--blue); }
+.badge.top { background: var(--blue); color: #FFFFFF; }
